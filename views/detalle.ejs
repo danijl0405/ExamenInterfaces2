@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex - <%= pokemon.nombre %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Pokédex</h1>
+    <p>Enciclopedia Pokémon Completa</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="/">Todos</a></li>
+      <% tipos.forEach(tipo => { %>
+        <li><a href="/tipo/<%= tipo %>"><%= tipo %></a></li>
+      <% }) %>
+    </ul>
+  </nav>
+
+  <main class="detalle">
+    <h1><%= pokemon.nombre %></h1>
+    
+    <p class="numero"><%= pokemon.numero %></p>
+    
+    <div class="tipos">
+      <% pokemon.tipo.forEach(tipo => { %>
+        <span class="tipo-badge"><%= tipo %></span>
+      <% }) %>
+    </div>
+
+    <img src="<%= pokemon.imagen %>" alt="<%= pokemon.nombre %>">
+
+    <div class="descripcion">
+      <%- pokemon.descripcion %>
+    </div>
+
+    <a href="/" class="volver">Volver a la PokéDex</a>
+  </main>
+
+  <footer class="footer">
+    <p>Created by Daniel Jimenez Luque</p>
+  </footer>
+</body>
+</html>

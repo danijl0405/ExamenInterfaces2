@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex - <%= typeof tipoActual !== 'undefined' ? tipoActual : 'Todos los Pokémon' %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Pokédex</h1>
+    <p>Enciclopedia Pokémon Completa</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="/">Todos</a></li>
+      <% tipos.forEach(tipo => { %>
+        <li><a href="/tipo/<%= tipo %>"><%= tipo %></a></li>
+      <% }) %>
+    </ul>
+  </nav>
+
+  <main>
+    <h2><%= typeof tipoActual !== 'undefined' ? 'Pokémon de tipo ' + tipoActual : 'Pokémon Registrados' %></h2>
+
+    <section class="grid-pokemon">
+      <% pokemons.forEach(pokemon => { %>
+        <article class="pokemon-card">
+          <a href="/pokemon/<%= pokemon.id %>">
+            <p class="numero"><%= pokemon.numero %></p>
+            <img src="<%= pokemon.imagen %>" alt="<%= pokemon.nombre %>">
+            <h3><%= pokemon.nombre %></h3>
+          </a>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Created by Daniel Jimenez Luque</p>
+  </footer>
+</body>
+</html>
